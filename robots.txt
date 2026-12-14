@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tysonreed212-glitch.github.io/usmle-osce-mccqe-amc-exam-prep/sitemap.xml
