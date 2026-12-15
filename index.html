@@ -860,45 +860,70 @@ footer li{margin-bottom:8px}
 @media (prefers-color-scheme:dark){.n3d{color:#f2cf6b;text-shadow:0 1px 0 #c9a13b,0 2px 0 #b08a2c,0 3px 0 #94721f,0 4px 0 #775a14,0 5px 8px rgba(0,0,0,.7)}}
 li .n3d,p .n3d,td .n3d,a .n3d{text-shadow:0 1px 0 #8f6508,0 2px 0 #644604,0 3px 4px rgba(0,0,0,.22);transform:none}
 @media (prefers-color-scheme:dark){li .n3d,p .n3d,td .n3d,a .n3d{text-shadow:0 1px 0 #b08a2c,0 2px 0 #775a14,0 3px 4px rgba(0,0,0,.5)}}
-x-o{display:inline-block;position:relative;line-height:1.15em;clip-path:inset(0 -.25em -.4em -.25em);overflow:clip;overflow-clip-margin:.35em}html,body{overflow-x:clip}x-o>x-g{visibility:hidden;display:inline}
-x-s{position:absolute;left:0;right:0;top:0;display:block;transition:transform 2.2s cubic-bezier(.15,.85,.25,1)}
-x-s>x-d{display:block;font-size:1em;height:1.15em;margin-bottom:.45em;font-style:normal;text-align:center}
-@media (prefers-reduced-motion:reduce){x-s{transition:none}}
+html,body{overflow-x:clip}
+x-w{display:inline}x-n{white-space:nowrap}
+x-o{display:inline;position:relative}
+x-o.x-roll{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
+x-r{position:absolute;top:0;left:-.35em;right:-.35em;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);display:block;text-align:center;pointer-events:none;font-style:inherit}
+x-s{display:block;will-change:transform}
+x-s>i{display:block;font-style:inherit;white-space:pre}
 </style>
 <script id="num3d-js">
 (function(){
-  var STEP=1.6, sel='main b, main strong, section b, section strong, .q-num, .stat b, .chip b';
+  var sel='main b, main strong, section b, section strong, .q-num, .stat b, .chip b';
   var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){
     return /\d/.test(e.textContent) && !e.closest('.n3d') && !e.querySelector('b,strong') && !e.closest('nav,header .nav,footer,script,style,.opt');
   });
   els.forEach(function(el){
-    var real=el.textContent; el.classList.add('n3d');
+    el.classList.add('n3d');
     var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null), nodes=[], n;
     while(n=walker.nextNode()) nodes.push(n);
     nodes.forEach(function(t){
       if(!/\d/.test(t.nodeValue)) return;
       var frag=document.createDocumentFragment();
-      t.nodeValue.split('').forEach(function(ch){
-        if(/\d/.test(ch)){
-          var o=document.createElement('x-o');o.setAttribute('aria-hidden','true');
-          var s=document.createElement('x-s');var h='';
-          for(var r=0;r<3;r++)for(var d=0;d<10;d++)h+='<x-d>'+d+'</x-d>';
-          s.innerHTML=h;s.dataset.d=ch;var g=document.createElement('x-g');g.textContent=ch;o.appendChild(g);o.appendChild(s);frag.appendChild(o);
-        } else frag.appendChild(document.createTextNode(ch));
+      t.nodeValue.split(/(\d)/).forEach(function(ch){
+        if(!ch) return;
+        if(/^\d$/.test(ch)){ var o=document.createElement('x-o'); o.textContent=ch; frag.appendChild(o); }
+        else frag.appendChild(document.createTextNode(ch));
       });
       t.parentNode.replaceChild(frag,t);
     });
-    el.setAttribute('aria-label',real);
   });
-  function spin(el){
-    el.querySelectorAll('x-s').forEach(function(s,i){
-      var d=+s.dataset.d; s.style.transitionDelay=(i*0.12)+'s';
-      s.style.transform='translateY(-'+((20+d)*STEP)+'em)';
-    });
+  /* n3d roller v2: the real digits stay in the DOM and are what you see at rest.
+     While rolling, a clipped reel sized to each digit's own text box covers it,
+     then is removed so the final number is always the real text. */
+  function R3(done){
+    var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(RM||!done.length||!Element.prototype.animate) return;
+    function roll(el){
+      if(el.getAttribute('data-n3d-rolled')) return; el.setAttribute('data-n3d-rolled','1');
+      if(document.hidden) return;
+      var os=[].slice.call(el.querySelectorAll('x-o'));
+      os.forEach(function(o,i){
+        var d=+o.textContent; if(o.textContent.length!==1||isNaN(d)) return;
+        var cs=getComputedStyle(o), fill=cs.webkitTextFillColor||cs.color;
+        if(/rgba\(.*,\s*0\)$/.test(fill)||fill==='transparent') return; /* gradient text: leave plain */
+        var r=o.getBoundingClientRect(), h=r.height; if(!h||!r.width) return;
+        var w=document.createElement('x-r'); w.setAttribute('aria-hidden','true');
+        w.style.cssText='height:'+h+'px;color:'+cs.color+';-webkit-text-fill-color:'+fill+';text-shadow:'+cs.textShadow;
+        var s=document.createElement('x-s'), html='';
+        for(var k=0;k<=10+d;k++) html+='<i style="height:'+h+'px;line-height:'+h+'px">'+(k%10)+'</i>';
+        s.innerHTML=html; w.appendChild(s); o.appendChild(w); o.classList.add('x-roll');
+        var end=function(){ if(w.parentNode){w.parentNode.removeChild(w);} o.classList.remove('x-roll'); };
+        var delay=Math.min(i*80,640), dur=1500;
+        try{
+          var a=s.animate([{transform:'translateY(0)'},{transform:'translateY(-'+((10+d)*h)+'px)'}],{duration:dur,delay:delay,easing:'cubic-bezier(.2,.8,.25,1)',fill:'both'});
+          a.onfinish=end; a.oncancel=end;
+        }catch(e){ end(); return; }
+        setTimeout(end,delay+dur+400);
+      });
+    }
+    function go(el){ var f=document.fonts&&document.fonts.ready; if(f&&f.then) f.then(function(){roll(el)},function(){roll(el)}); else roll(el); }
+    if(!('IntersectionObserver' in window)){ done.forEach(go); return; }
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);go(e.target);}})},{threshold:0,rootMargin:'0px 0px -10% 0px'});
+    done.forEach(function(el){io.observe(el)});
   }
-  if(!('IntersectionObserver' in window)){els.forEach(spin);return;}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){spin(e.target);io.unobserve(e.target);}})},{threshold:.4});
-  els.forEach(function(el){io.observe(el);});
+  R3(els);
 })();
 </script>
 
