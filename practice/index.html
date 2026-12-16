@@ -319,7 +319,7 @@ footer li{margin-bottom:8px}
 .pq-cell.ok strong{color:var(--green)}.pq-cell.bad strong{color:var(--red)}
 .pq-rbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .pq-cta{max-width:740px;margin:10px auto 0;padding:0 20px}
-.pq-disc{max-width:740px;margin:18px auto 0;padding:14px 16px;border:1px dashed var(--line);border-radius:14px;font-size:13.5px;color:var(--muted);line-height:1.55}
+.pq-disc{box-sizing:border-box;max-width:740px;width:calc(100% - 40px);margin:18px auto 0;padding:14px 16px;border:1px dashed var(--line);border-radius:14px;font-size:13.5px;color:var(--muted);line-height:1.55}
 .pq-disc b{color:var(--ink)}
 @media (max-width:600px){.pq-q{padding:16px 14px}.pq-title{font-size:17.5px}.pq-stem,.pq-opt{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.pq-fill{transition:none}}
@@ -453,7 +453,7 @@ x-s>i{display:block;font-style:inherit;white-space:pre}
 (function(){
   var sel='.pq-chip b';
   var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){
-    return /\d/.test(e.textContent) && !e.closest('.n3d') && !e.querySelector('b,strong') && !e.closest('nav,header .nav,footer,script,style,.opt');
+    return /\d/.test(e.textContent) && !e.closest('.n3d') && !e.querySelector('b,strong') && !e.closest('nav,header .nav,footer,script,style,.opt,.pq-promo-txt');
   });
   els.forEach(function(el){
     el.classList.add('n3d');
