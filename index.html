@@ -287,6 +287,20 @@ footer li{margin-bottom:8px}
 @media (max-width:760px){.foot-grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none !important}}
 </style>
+<style id="pq-promo-css">
+.pq-promo{padding:18px 0 6px}
+.pq-promo-card{display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,var(--navy),var(--navy3));border:2px solid var(--gold);border-radius:22px;padding:18px 20px;text-decoration:none;color:#fff;box-shadow:0 12px 32px rgba(0,0,0,.12);transition:transform .15s ease}
+.pq-promo-card:hover{transform:translateY(-2px)}
+.pq-promo-num{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:84px;line-height:1}
+.pq-promo-num b{font-family:"Archivo",system-ui,sans-serif;font-size:52px;font-weight:900;color:var(--gold2);letter-spacing:-.03em}
+.pq-promo-num small{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#c7d2e3;margin-top:4px}
+.pq-promo-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.pq-promo-k{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--gold2)}
+.pq-promo-txt strong{font-family:"Archivo",system-ui,sans-serif;font-size:clamp(19px,2.4vw,25px);font-weight:900;line-height:1.15;color:#fff}
+.pq-promo-d{font-size:15px;color:#c7d2e3;line-height:1.45}
+.pq-promo-go{flex:none;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111;font-weight:800;font-size:15.5px;padding:12px 20px;border-radius:999px;white-space:nowrap}
+@media (max-width:700px){.pq-promo-card{flex-wrap:wrap;gap:12px;padding:16px}.pq-promo-num{min-width:0;flex-direction:row;align-items:baseline;gap:8px}.pq-promo-num b{font-size:44px}.pq-promo-txt{flex-basis:100%}.pq-promo-go{width:100%;text-align:center}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -295,7 +309,7 @@ footer li{margin-bottom:8px}
   <a class="brand" href="#top"><img src="logo.png" width="42" height="42" alt="USMLE OSCE MCCQE AMC Exam Prep logo — gold stethoscope around a white cross"><span>USMLE · OSCE · <em>MCCQE · AMC</em><small>Exam Prep for IMGs</small></span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">☰</button>
   <nav class="nav-links" id="nav-links" aria-label="Main">
-    <a href="#exams">Exams</a><a href="#osce">OSCE</a><a href="#practice">Free Practice</a><a href="#plans">Study Plans</a><a href="#compare">Compare</a><a href="#tutoring">Tutoring</a><a href="#faq">FAQ</a><a href="https://tysonreed212-glitch.github.io/exams/">All Exams Hub</a>
+    <a href="#exams">Exams</a><a href="#osce">OSCE</a><a href="#practice">Free Practice</a><a href="practice/">Free 20-Q Test</a><a href="#plans">Study Plans</a><a href="#compare">Compare</a><a href="#tutoring">Tutoring</a><a href="#faq">FAQ</a><a href="https://tysonreed212-glitch.github.io/exams/">All Exams Hub</a>
   </nav>
   <a class="btn btn-gold btn-sm" href="#practice">Free practice set</a>
 </div></header>
@@ -315,6 +329,15 @@ footer li{margin-bottom:8px}
     <div class="chip"><b>11 min</b><span>per NAC OSCE station</span></div>
     <div class="chip"><b>230</b><span>MCCQE multiple-choice questions</span></div>
   </div>
+</div></div>
+
+<!-- FREE 20-QUESTION PRACTICE TEST -->
+<div class="pq-promo" id="free-practice-test"><div class="wrap">
+  <a class="pq-promo-card" href="practice/">
+    <span class="pq-promo-num"><b>20</b><small>questions</small></span>
+    <span class="pq-promo-txt"><span class="pq-promo-k">Free · no sign-up · original questions</span><strong>Free Practice Test · 20 Real-Exam-Style Questions</strong><span class="pq-promo-d">20 original single-best-answer clinical vignettes — USMLE Step 1 & Step 2 CK, MCCQE, AMC and OSCE ethics — with rationales and a score at the end.</span></span>
+    <span class="pq-promo-go">Start the free test →</span>
+  </a>
 </div></div>
 
 <!-- OFFICIAL NUMBERS -->
@@ -464,6 +487,7 @@ footer li{margin-bottom:8px}
   <div class="sec-head">
     <p class="label">Free practice set</p>
     <h2>15 free USMLE, OSCE, MCCQE &amp; AMC practice questions</h2>
+    <p style="margin:0 0 10px;font-weight:700"><a href="practice/" style="color:var(--gold-ink)">Plus a separate free practice test: 20 more real-exam-style vignettes →</a></p>
     <p>Original clinical vignettes written for this site — never copied from UWorld, AMBOSS, Kaplan or any other bank. Tap an answer to see whether you're right, the full rationale and a high-yield tip. Your score saves on this device.</p>
   </div>
   <div class="quiz-bar" role="region" aria-label="Practice set score">
@@ -872,7 +896,7 @@ x-s>i{display:block;font-style:inherit;white-space:pre}
 (function(){
   var sel='main b, main strong, section b, section strong, .q-num, .stat b, .chip b';
   var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){
-    return /\d/.test(e.textContent) && !e.closest('.n3d') && !e.querySelector('b,strong') && !e.closest('nav,header .nav,footer,script,style,.opt');
+    return /\d/.test(e.textContent) && !e.closest('.n3d') && !e.querySelector('b,strong') && !e.closest('nav,header .nav,footer,script,style,.opt,.pq-promo-txt');
   });
   els.forEach(function(el){
     el.classList.add('n3d');
